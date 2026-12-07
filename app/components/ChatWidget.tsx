@@ -3,6 +3,7 @@
 // Floating chat bubble for YatraReady. Add <ChatWidget /> once in app/layout.tsx.
 import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from "react";
 import styles from "./ChatWidget.module.css";
+import RichText from "./RichText";
 
 type Turn = { role: "user" | "assistant"; content: string };
 
@@ -124,7 +125,13 @@ export default function ChatWidget() {
             )}
             {turns.map((t, i) => (
               <div key={i} className={`${styles.msg} ${t.role === "user" ? styles.user : styles.bot}`}>
-                {t.content || <span className={styles.typing}><i /><i /><i /></span>}
+                {!t.content ? (
+                  <span className={styles.typing}><i /><i /><i /></span>
+                ) : t.role === "assistant" ? (
+                  <RichText text={t.content} />
+                ) : (
+                  t.content
+                )}
               </div>
             ))}
           </div>
