@@ -95,3 +95,17 @@ export async function POST(req: Request) {
     },
   });
 }
+
+// GET /api/chat: a quick health check. Says whether the key is set and whether the
+// assistant can be found, without revealing the key itself.
+export async function GET() {
+  const keySet = Boolean(process.env.PINECONE_API_KEY);
+  if (!keySet) return Response.json({ keySet, assistant: ASSISTANT_NAME, ok: false, problem: "PINECONE_API_KEY is not set for this deployment" });
+  try {
+    const a = await client().describeAssistant(ASSISTANT_NAME);
+    return Response.json({ keySet, assistant: ASSISTANT_NAME, ok: a.status === "Ready", status: a.status });
+  } catch (err) {
+    const e = err as { name?: string; message?: string };
+    return Response.json({ keySet, assistant: ASSISTANT_NAME, ok: false, problem: `${e.name ?? "Error"}: ${(e.message ?? "").slice(0, 200)}` });
+  }
+}
