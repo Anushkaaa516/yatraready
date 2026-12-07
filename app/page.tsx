@@ -1,6 +1,7 @@
 import Link from "next/link";
 import styles from "./landing.module.css";
 import { company } from "@/lib/company";
+import ChatWidget from "./components/ChatWidget";
 
 const problems = [
   { icon: "📞", title: "Endless calling", text: "Operators call and WhatsApp every pilgrim, again and again, for documents, numbers and OTPs." },
@@ -147,6 +148,8 @@ export default function Landing() {
           </>
         )}
       </footer>
+
+      <ChatWidget />
     </>
   );
 }

@@ -29,6 +29,20 @@ npm run dev
 
 Open http://localhost:3000. Get a key at https://aistudio.google.com/apikey. `.env.local` is ignored by Git.
 
+## Website chatbot
+
+The landing page has a chat bubble (bottom-right) that answers visitors' questions about YatraReady,
+in English, Hindi, Gujarati or Marathi, using the Pinecone Assistant `yatraready`.
+
+- `app/components/ChatWidget.tsx` is the bubble and chat window (styles in `ChatWidget.module.css`).
+- `app/api/chat/route.ts` relays messages to Pinecone on the server, so the key never reaches the browser.
+  It allows 20 messages per visitor per 10 minutes.
+- Set `PINECONE_API_KEY` in `.env.local` and in the Vercel project settings (Settings → Environment Variables),
+  then redeploy. `PINECONE_ASSISTANT` defaults to `yatraready`.
+- The assistant only knows what is uploaded to it. `pinecone/` holds the FAQ and product notes; edit the
+  `[FILL IN]` lines in `pinecone/yatraready-faq.md`, then run `python pinecone/setup_yatraready.py`
+  (after `pip install --upgrade pinecone`) to upload them, set the assistant's instructions and test it.
+
 ## Notes
 
 - **Storage.** With `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` set (in `.env.local`, and in the Vercel
